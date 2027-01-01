@@ -5,7 +5,7 @@ import "./styles.css";
 const initialMosquito = { x: 6, y: 27, rotate: 8 };
 const API_URL = import.meta.env.VITE_API_URL || '';
 
-function BedCharacter({ faceImage }) {
+function BedCharacter({ faceImage, emitterAngle }) {
   return (
     <svg className="bed-character" viewBox="0 0 310 158">
       <g
@@ -48,13 +48,14 @@ function BedCharacter({ faceImage }) {
           d="M45 41c6 5 12 5 16 0-2 11-12 13-16 0Z"
         />
       </g>
-      <path
-        fill="#c58d64"
-        stroke="#121017"
-        strokeWidth="4"
-        strokeLinecap="round"
-        d="M164 119c7-4 16-1 18 6v18h-16c-5-6-6-16-2-24Z"
-      />
+      <g transform={`rotate(${emitterAngle} 176 123)`}>
+        <path d="M139 102c9 5 16 12 24 19" fill="none" stroke="#c58d64" strokeWidth="10" />
+        <path d="M139 102c9 5 16 12 24 19" fill="none" stroke="#121017" strokeWidth="13" strokeOpacity=".95" />
+        <path d="M139 102c9 5 16 12 24 19" fill="none" stroke="#c58d64" strokeWidth="8" />
+        <rect x="157" y="116" width="19" height="14" rx="5" fill="#5c6474" stroke="#121017" strokeWidth="3" />
+        <path d="M175 120h17v6h-17Z" fill="#20243a" stroke="#121017" strokeWidth="3" />
+        <circle cx="192" cy="123" r="2.5" fill="#e62e3b" stroke="none" />
+      </g>
       {faceImage && <image href={faceImage} x="87" y="42" width="57" height="57" preserveAspectRatio="xMidYMid slice" clipPath="url(#uploaded-face)" />}
       <defs><clipPath id="uploaded-face"><circle cx="115" cy="69" r="26" /></clipPath></defs>
     </svg>
@@ -97,6 +98,7 @@ function App() {
   const [mosquito, setMosquito] = useState(initialMosquito);
   const [aim, setAim] = useState(null);
   const [projectileOrigin, setProjectileOrigin] = useState({ x: 50, y: 73 });
+  const [emitterAngle, setEmitterAngle] = useState(0);
   const [hitFlash, setHitFlash] = useState(false);
   const [faceImage, setFaceImage] = useState(null);
   const [mosquitoAlive, setMosquitoAlive] = useState(true);
@@ -157,6 +159,14 @@ function App() {
     setAimingActive(false);
     stopBuzz();
   }, [stopBuzz]);
+  const updateEmitterAngle = useCallback((event) => {
+    const originRect = projectileOriginRef.current?.getBoundingClientRect();
+    if (!originRect) return;
+    const originX = originRect.left + originRect.width / 2;
+    const originY = originRect.top + originRect.height / 2;
+    const angle = Math.atan2(event.clientY - originY, event.clientX - originX) * (180 / Math.PI);
+    setEmitterAngle(Math.max(-120, Math.min(120, angle)));
+  }, []);
   const moveMosquito = useCallback(
     () => setMosquito((current) => {
       if (Date.now() < mosquitoWaitUntil.current) return current;
@@ -220,6 +230,7 @@ function App() {
         y: ((originRect.top + originRect.height / 2 - rect.top) / rect.height) * 100,
       });
     }
+    updateEmitterAngle(event);
     const nextAim = { x, y };
     aimRef.current = nextAim;
     setAim(nextAim);
@@ -232,6 +243,7 @@ function App() {
     const x = ((event.clientX - rect.left) / rect.width) * 100;
     const y = ((event.clientY - rect.top) / rect.height) * 100;
     const nextAim = { x, y };
+    updateEmitterAngle(event);
     aimRef.current = nextAim;
     setAim(nextAim);
   };
@@ -319,7 +331,7 @@ function App() {
       )}
       <div className="character-wrap">
         <span ref={projectileOriginRef} className="projectile-origin" aria-hidden="true" />
-        <BedCharacter faceImage={faceImage} />
+        <BedCharacter faceImage={faceImage} emitterAngle={emitterAngle} />
       </div>
       {paused && <div className="paused-label">PAUSED</div>}
     </main>
