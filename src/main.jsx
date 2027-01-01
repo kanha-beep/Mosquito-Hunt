@@ -156,13 +156,25 @@ function App() {
     setAimingActive(false);
     stopBuzz();
   }, [stopBuzz]);
-  const updateEmitterAngle = useCallback((event) => {
+  const getLaserState = useCallback((clientX, arenaRect) => {
     const originRect = projectileOriginRef.current?.getBoundingClientRect();
-    if (!originRect) return;
-    const originX = originRect.left + originRect.width / 2;
-    const originY = originRect.top + originRect.height / 2;
-    const angle = Math.atan2(event.clientY - originY, event.clientX - originX) * (180 / Math.PI);
-    setEmitterAngle(Math.max(-120, Math.min(120, angle)));
+    if (!originRect) return null;
+    const origin = {
+      x: ((originRect.left + originRect.width / 2 - arenaRect.left) / arenaRect.width) * 100,
+      y: ((originRect.top + originRect.height / 2 - arenaRect.top) / arenaRect.height) * 100,
+    };
+    const horizontal = Math.max(-0.5, Math.min(0.5, (clientX - arenaRect.left) / arenaRect.width - 0.5));
+    const angle = horizontal * 100;
+    const radians = angle * (Math.PI / 180);
+    const laserLength = Math.max(30, origin.y - 32);
+    return {
+      origin,
+      target: {
+        x: origin.x + Math.sin(radians) * laserLength,
+        y: origin.y - Math.cos(radians) * laserLength,
+      },
+      emitterAngle: -90 + angle,
+    };
   }, []);
   const moveMosquito = useCallback(
     () => setMosquito((current) => {
@@ -218,17 +230,11 @@ function App() {
     setAimingActive(true);
     startBuzz();
     const rect = arenaRef.current.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width) * 100;
-    const y = ((event.clientY - rect.top) / rect.height) * 100;
-    const originRect = projectileOriginRef.current?.getBoundingClientRect();
-    if (originRect) {
-      setProjectileOrigin({
-        x: ((originRect.left + originRect.width / 2 - rect.left) / rect.width) * 100,
-        y: ((originRect.top + originRect.height / 2 - rect.top) / rect.height) * 100,
-      });
-    }
-    updateEmitterAngle(event);
-    const nextAim = { x, y };
+    const laser = getLaserState(event.clientX, rect);
+    if (!laser) return;
+    setProjectileOrigin(laser.origin);
+    setEmitterAngle(laser.emitterAngle);
+    const nextAim = laser.target;
     aimRef.current = nextAim;
     setAim(nextAim);
     fireShot();
@@ -237,10 +243,10 @@ function App() {
   const rotateAim = (event) => {
     if (paused || !arenaRef.current || !aimingActiveRef.current) return;
     const rect = arenaRef.current.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width) * 100;
-    const y = ((event.clientY - rect.top) / rect.height) * 100;
-    const nextAim = { x, y };
-    updateEmitterAngle(event);
+    const laser = getLaserState(event.clientX, rect);
+    if (!laser) return;
+    const nextAim = laser.target;
+    setEmitterAngle(laser.emitterAngle);
     aimRef.current = nextAim;
     setAim(nextAim);
   };
