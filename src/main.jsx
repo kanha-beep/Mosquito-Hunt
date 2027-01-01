@@ -141,6 +141,13 @@ function App() {
     buzzRef.current.modulator.stop(audioContextRef.current.currentTime + 0.12);
     buzzRef.current = null;
   }, []);
+  const stopBackgroundActivity = useCallback(() => {
+    clearInterval(fireTimerRef.current);
+    fireTimerRef.current = null;
+    aimingActiveRef.current = false;
+    setAimingActive(false);
+    stopBuzz();
+  }, [stopBuzz]);
   const moveMosquito = useCallback(
     () => setMosquito((current) => {
       if (Date.now() < mosquitoWaitUntil.current) return current;
@@ -221,6 +228,20 @@ function App() {
     const timer = setInterval(moveMosquito, 40);
     return () => clearInterval(timer);
   }, [moveMosquito, paused, mosquitoAlive]);
+  useEffect(() => {
+    const stopWhenHidden = () => {
+      if (document.visibilityState !== "visible") stopBackgroundActivity();
+    };
+
+    document.addEventListener("visibilitychange", stopWhenHidden);
+    window.addEventListener("pagehide", stopBackgroundActivity);
+    window.addEventListener("blur", stopBackgroundActivity);
+    return () => {
+      document.removeEventListener("visibilitychange", stopWhenHidden);
+      window.removeEventListener("pagehide", stopBackgroundActivity);
+      window.removeEventListener("blur", stopBackgroundActivity);
+    };
+  }, [stopBackgroundActivity]);
   useEffect(() => () => stopBuzz(), [stopBuzz]);
   return (
     <main
