@@ -93,9 +93,9 @@ function App() {
   const [score, setScore] = useState(0);
   const [paused, setPaused] = useState(false);
   const [mosquito, setMosquito] = useState(initialMosquito);
-  const [aim, setAim] = useState(null);
+  const [aim, setAim] = useState({ x: 50, y: 0 });
   const [projectileOrigin, setProjectileOrigin] = useState({ x: 50, y: 73 });
-  const [emitterAngle, setEmitterAngle] = useState(0);
+  const [emitterAngle, setEmitterAngle] = useState(-90);
   const [hitFlash, setHitFlash] = useState(false);
   const [faceImage, setFaceImage] = useState(null);
   const [mosquitoAlive, setMosquitoAlive] = useState(true);
@@ -320,7 +320,7 @@ function App() {
         />
       )}{" "}
       {!paused && deathMark && <div className="mosquito-death" style={{ left: `${deathMark.x}%`, top: `${deathMark.y}%` }}>✦</div>}
-      {aim && !paused && aimingActive && (
+      {aim && !paused && (
         <svg className={`aim-layer ${hitFlash ? "hit" : ""} ${shotActive ? "shooting" : ""}`} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <line x1={projectileOrigin.x} y1={projectileOrigin.y} x2={aim.x} y2={aim.y} />
           <circle cx={aim.x} cy={aim.y} r="1.15" />
