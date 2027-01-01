@@ -25,7 +25,7 @@
   .mosquito { @apply pointer-events-none absolute z-[3] h-[46px] w-[58px]; animation: hover 1.6s ease-in-out infinite; }
   .mosquito svg { @apply h-full w-full; }
   .mosquito-death { @apply pointer-events-none absolute z-[4] -translate-x-1/2 -translate-y-1/2 text-[42px] font-black text-[#e62e3b] drop-shadow-[0_2px_2px_#1113]; animation: death-burst .5s ease-out forwards; }
-  .character-wrap { @apply pointer-events-none absolute bottom-[105px] left-1/2 z-[2] w-[75vw] max-w-[375px] -translate-x-1/2; }
+  .character-wrap { @apply pointer-events-none absolute bottom-[105px] left-1/2 z-[2] w-[90vw] max-w-[450px] -translate-x-1/2; }
   .projectile-origin { position: absolute; left: 56%; top: 72%; width: 1px; height: 1px; }
   .bed-character { @apply block h-auto w-full; }
   .aim-layer { @apply pointer-events-none absolute inset-0 z-[1] h-full w-full opacity-95; }
