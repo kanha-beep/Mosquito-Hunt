@@ -84,10 +84,12 @@ function Mosquito({ style }) {
 
 function App() {
   const arenaRef = useRef(null);
+  const projectileOriginRef = useRef(null);
   const [score, setScore] = useState(0);
   const [paused, setPaused] = useState(false);
   const [mosquito, setMosquito] = useState(initialMosquito);
   const [aim, setAim] = useState(null);
+  const [projectileOrigin, setProjectileOrigin] = useState({ x: 50, y: 73 });
   const [hitFlash, setHitFlash] = useState(false);
   const [faceImage, setFaceImage] = useState(null);
   const [mosquitoAlive, setMosquitoAlive] = useState(true);
@@ -204,6 +206,13 @@ function App() {
     const rect = arenaRef.current.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width) * 100;
     const y = ((event.clientY - rect.top) / rect.height) * 100;
+    const originRect = projectileOriginRef.current?.getBoundingClientRect();
+    if (originRect) {
+      setProjectileOrigin({
+        x: ((originRect.left + originRect.width / 2 - rect.left) / rect.width) * 100,
+        y: ((originRect.top + originRect.height / 2 - rect.top) / rect.height) * 100,
+      });
+    }
     const nextAim = { x, y };
     aimRef.current = nextAim;
     setAim(nextAim);
@@ -297,11 +306,12 @@ function App() {
       {!paused && deathMark && <div className="mosquito-death" style={{ left: `${deathMark.x}%`, top: `${deathMark.y}%` }}>✦</div>}
       {aim && !paused && aimingActive && (
         <svg className={`aim-layer ${hitFlash ? "hit" : ""} ${shotActive ? "shooting" : ""}`} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <line x1="50" y1="73" x2={aim.x} y2={aim.y} />
+          <line x1={projectileOrigin.x} y1={projectileOrigin.y} x2={aim.x} y2={aim.y} />
           <circle cx={aim.x} cy={aim.y} r="1.15" />
         </svg>
       )}
       <div className="character-wrap">
+        <span ref={projectileOriginRef} className="projectile-origin" aria-hidden="true" />
         <BedCharacter faceImage={faceImage} />
       </div>
       {paused && <div className="paused-label">PAUSED</div>}
