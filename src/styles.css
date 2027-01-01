@@ -29,7 +29,7 @@
   .projectile-origin { position: absolute; left: 56%; top: 72%; width: 1px; height: 1px; }
   .bed-character { @apply block h-auto w-full; }
   .aim-layer { @apply pointer-events-none absolute inset-0 z-[1] h-full w-full opacity-95; }
-  .aim-layer line { stroke: #000; stroke-width: 1.6; stroke-dasharray: 2.5 1.8; vector-effect: non-scaling-stroke; }
+  .aim-layer line { stroke: #000; stroke-width: 2.4; stroke-dasharray: 2.5 1.8; vector-effect: non-scaling-stroke; }
   .aim-layer circle { fill: #15151b; }
   .aim-layer.hit line { stroke: #ed9b2e; }
   .aim-layer.hit circle { fill: #ed9b2e; }

@@ -48,6 +48,13 @@ function BedCharacter({ faceImage }) {
           d="M45 41c6 5 12 5 16 0-2 11-12 13-16 0Z"
         />
       </g>
+      <path
+        fill="#c58d64"
+        stroke="#121017"
+        strokeWidth="4"
+        strokeLinecap="round"
+        d="M164 119c7-4 16-1 18 6v18h-16c-5-6-6-16-2-24Z"
+      />
       {faceImage && <image href={faceImage} x="87" y="42" width="57" height="57" preserveAspectRatio="xMidYMid slice" clipPath="url(#uploaded-face)" />}
       <defs><clipPath id="uploaded-face"><circle cx="115" cy="69" r="26" /></clipPath></defs>
     </svg>
@@ -153,7 +160,7 @@ function App() {
   const moveMosquito = useCallback(
     () => setMosquito((current) => {
       if (Date.now() < mosquitoWaitUntil.current) return current;
-      const nextX = current.x + 4.0;
+      const nextX = current.x + 6.0;
       if (nextX >= 108) {
         if (!respawnScheduled.current) {
           respawnScheduled.current = true;
