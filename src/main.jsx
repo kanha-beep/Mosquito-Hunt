@@ -151,7 +151,7 @@ function App() {
   const moveMosquito = useCallback(
     () => setMosquito((current) => {
       if (Date.now() < mosquitoWaitUntil.current) return current;
-      const nextX = current.x + 2.0;
+      const nextX = current.x + 4.0;
       if (nextX >= 108) {
         if (!respawnScheduled.current) {
           respawnScheduled.current = true;
