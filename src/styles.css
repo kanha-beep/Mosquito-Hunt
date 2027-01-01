@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { @apply m-0 min-h-full bg-[#f3f0f2] font-sans; }
+  body { @apply min-h-screen overflow-hidden; }
+  button { font: inherit; }
+}
+
+@layer components {
+  .game-shell { @apply relative mx-auto h-[100svh] min-h-[560px] w-full max-w-[560px] overflow-hidden bg-[#f8f1f5] text-[#111116]; touch-action: none; }
+  .round-button { @apply absolute z-10 grid place-items-center border-0 bg-[#20243a] text-white shadow-[0_4px_8px_#56506733]; }
+  .close-button { @apply left-[22px] top-[31px] h-10 w-10 rounded-full pb-1 text-[31px] font-extralight leading-none; }
+  .pause-button { @apply right-[22px] top-[31px] h-[50px] w-[50px] rounded-xl; }
+  .photo-button { @apply right-[22px] top-[91px] h-[42px] w-[42px] rounded-xl; }
+  .photo-button svg { @apply h-5 w-5; }
+  .pause-icon { @apply flex gap-[5px]; }
+  .pause-icon i { @apply block h-[17px] w-[5px] rounded-sm bg-white; }
+  .play-icon { @apply ml-0.5 text-[19px]; }
+  .scoreboard { @apply absolute left-0 top-[117px] z-[2] w-full text-center; }
+  .score { @apply text-[47px] font-normal leading-none tracking-[-2px]; }
+  .score-label { @apply mt-3 text-[18px] tracking-[.2px]; }
+  .hairline { @apply absolute left-[-5%] top-[195px] h-px w-[110%] bg-[#d5ced5] opacity-75; transform: rotate(7deg); }
+  .mosquito { @apply pointer-events-none absolute z-[3] h-[46px] w-[58px]; animation: hover 1.6s ease-in-out infinite; }
+  .mosquito svg { @apply h-full w-full; }
+  .mosquito-death { @apply pointer-events-none absolute z-[4] -translate-x-1/2 -translate-y-1/2 text-[42px] font-black text-[#e62e3b] drop-shadow-[0_2px_2px_#1113]; animation: death-burst .5s ease-out forwards; }
+  .character-wrap { @apply pointer-events-none absolute bottom-[105px] left-1/2 z-[2] w-[75vw] max-w-[375px] -translate-x-1/2; }
+  .bed-character { @apply block h-auto w-full; }
+  .aim-layer { @apply pointer-events-none absolute inset-0 z-[1] h-full w-full opacity-95; }
+  .aim-layer line { stroke: #80677f; stroke-width: .55; stroke-dasharray: 2.5 1.8; vector-effect: non-scaling-stroke; }
+  .aim-layer circle { fill: #15151b; }
+  .aim-layer.hit line { stroke: #ed9b2e; }
+  .aim-layer.hit circle { fill: #ed9b2e; }
+  .aim-layer.shooting line { stroke: #f28c28; }
+  .aim-layer.shooting circle { fill: #f28c28; }
+  .aim-layer.shooting { animation: laser-shot .26s ease-out forwards; }
+  .paused-label { @apply absolute inset-0 grid place-items-center bg-[#f8f1f588] pt-[60px] text-[18px] font-bold tracking-[4px] text-[#24243a]; }
+  .is-paused .character-wrap { @apply grayscale-[.15]; }
+}
+
+@keyframes hover { 50% { margin-top: -7px; } }
+@keyframes death-burst { 0% { opacity: 1; transform: translate(-50%, -50%) scale(.5) rotate(0deg); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.5) rotate(90deg); } }
+@keyframes laser-shot { 0% { clip-path: inset(0 0 100% 0); } 100% { clip-path: inset(0 0 0 0); } }
+
+@media (min-width: 700px) { .game-shell { @apply border-x border-[#e8e1e5]; } }
