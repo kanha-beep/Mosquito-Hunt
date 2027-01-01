@@ -28,11 +28,11 @@
   .character-wrap { @apply pointer-events-none absolute bottom-[105px] left-1/2 z-[2] w-[75vw] max-w-[375px] -translate-x-1/2; }
   .bed-character { @apply block h-auto w-full; }
   .aim-layer { @apply pointer-events-none absolute inset-0 z-[1] h-full w-full opacity-95; }
-  .aim-layer line { stroke: #80677f; stroke-width: .55; stroke-dasharray: 2.5 1.8; vector-effect: non-scaling-stroke; }
+  .aim-layer line { stroke: #000; stroke-width: 1.6; stroke-dasharray: 2.5 1.8; vector-effect: non-scaling-stroke; }
   .aim-layer circle { fill: #15151b; }
   .aim-layer.hit line { stroke: #ed9b2e; }
   .aim-layer.hit circle { fill: #ed9b2e; }
-  .aim-layer.shooting line { stroke: #f28c28; }
+  .aim-layer.shooting line { stroke: #000; }
   .aim-layer.shooting circle { fill: #f28c28; }
   .aim-layer.shooting { animation: laser-shot .26s ease-out forwards; }
   .paused-label { @apply absolute inset-0 grid place-items-center bg-[#f8f1f588] pt-[60px] text-[18px] font-bold tracking-[4px] text-[#24243a]; }
