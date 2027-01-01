@@ -49,9 +49,6 @@ function BedCharacter({ faceImage, emitterAngle }) {
         />
       </g>
       <g transform={`rotate(${emitterAngle} 176 123)`}>
-        <path d="M139 102c9 5 16 12 24 19" fill="none" stroke="#c58d64" strokeWidth="10" />
-        <path d="M139 102c9 5 16 12 24 19" fill="none" stroke="#121017" strokeWidth="13" strokeOpacity=".95" />
-        <path d="M139 102c9 5 16 12 24 19" fill="none" stroke="#c58d64" strokeWidth="8" />
         <rect x="157" y="116" width="19" height="14" rx="5" fill="#5c6474" stroke="#121017" strokeWidth="3" />
         <path d="M175 120h17v6h-17Z" fill="#20243a" stroke="#121017" strokeWidth="3" />
         <circle cx="192" cy="123" r="2.5" fill="#e62e3b" stroke="none" />
